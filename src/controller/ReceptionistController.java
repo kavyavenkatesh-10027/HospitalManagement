@@ -17,6 +17,7 @@ public class ReceptionistController {
         }
     }
 
+
     private int showMenu() { return 0; }
 
     private void registerPatient() {}

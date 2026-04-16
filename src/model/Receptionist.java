@@ -25,6 +25,6 @@ class Receptionist extends User {
 
     @Override
     public String toString() {
-        return receptionistId + " | " + super.name + " | " +shift;
+        return receptionistId + " | " + getName() + " | " +shift;
     }
 }

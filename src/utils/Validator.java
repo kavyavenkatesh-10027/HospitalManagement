@@ -1,5 +1,7 @@
 package utils;
 
+import java.time.LocalDate;
+
 public class Validator {
     public static boolean emailValidator(String email){
         return(email.contains("@") && email.contains(".") && email.indexOf("@")<email.lastIndexOf("."));
@@ -27,8 +29,8 @@ public class Validator {
         }
         return check;
     }
-    public static boolean ageValidator(int age){
-        return (age>=0 && age<=120);
+    public static boolean dobValidator(LocalDate dob){
+        return (LocalDate.now().isAfter(dob));
     }
 
     public static boolean genderValidator(String gender){

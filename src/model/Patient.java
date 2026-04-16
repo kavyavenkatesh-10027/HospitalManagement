@@ -77,10 +77,10 @@ public class Patient extends User{
     toString() {
         return "\n\nPatient Profile" +
                 "Patient ID :" + patientID + '\n' +
-                "Name :" + name + '\n' +
-                "Gender :" + gender + '\n' +
-                "Age :" + age + '\n' +
-                "Contact No :" + phnNo + '\n' +
+                "Name :" + getName() + '\n' +
+                "Gender :" + getGender() + '\n' +
+                "Age :" + getAge() + '\n' +
+                "Contact No :" + getPhnNo() + '\n' +
                 "Blood Group :" + bloodGroup + '\n' +
                 "Father's Name :" + fatherName + '\n' +
                 "Mother's Name :" + motherName + '\n' +
@@ -88,7 +88,7 @@ public class Patient extends User{
                 "Guardian Contact no." + guardianNum + '\n' +
                 "Past Patient :" + isPastPatient + '\n' +
                 "Admitted :" + isInPatient + '\n' +
-                "Email-Id :" + emailId + '\n'
+                "Email-Id :" + getEmailId() + '\n'
                 ;
     }
 }

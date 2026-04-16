@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.Scanner;
 
 import controller.*;
@@ -160,13 +161,13 @@ public class Main {
             gender = scan.next().toUpperCase();
         }
 
-        int age = -1;
-        while (!Validator.ageValidator(age)) {
+        LocalDate dob = null;
+        while (!Validator.dobValidator(dob)) {
             try {
                 System.out.println("Enter valid age:");
-                age = Integer.parseInt(scan.next());
+                dob = LocalDate.parse(scan.next());
             } catch (Exception e) {
-                System.out.println("Numbers only");
+                System.out.println("Invalid date format");
             }
         }
 
@@ -220,7 +221,7 @@ public class Main {
         }
 
         User newPatient = new Patient(
-                name, gender, age, phnNo, email, pswd,
+                name, gender, dob, phnNo, email, pswd,
                 User.Role.PATIENT, bloodGroup,
                 father, mother, guardian, guardianNumber, false
         );

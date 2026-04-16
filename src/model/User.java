@@ -13,7 +13,8 @@ public abstract class User {
     private String phnNo;
     private String emailId;
     private String password;
-    private Role role;
+    Role role;
+
     public enum Role{
         ADMIN,
         DOCTOR,
