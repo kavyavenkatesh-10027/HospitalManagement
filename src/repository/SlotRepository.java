@@ -19,7 +19,7 @@ public class SlotRepository {
         Slot mondayEvening = new Slot(DayOfWeek.MONDAY, Time.valueOf("05:00:00"), Time.valueOf("06:00:00"));
         Slot thursdayMorning = new Slot(DayOfWeek.THURSDAY, Time.valueOf("12:00:00"), Time.valueOf("01:00:00"));
         Slot thursdayEvening = new Slot(DayOfWeek.THURSDAY, Time.valueOf("07:00:00"), Time.valueOf("08:00:00"));
-
+        //todo -- if one slot is booked by a patient to consult doc1, what it shows for doc2?
         List<Slot> doc1 = new ArrayList<>(Arrays.asList(mondayMorning, thursdayMorning));
         List<Slot> doc2 = new ArrayList<>(Arrays.asList(mondayEvening, thursdayMorning));
         List<Slot> doc3 = new ArrayList<>(Arrays.asList(mondayMorning, thursdayEvening));
@@ -37,7 +37,7 @@ public class SlotRepository {
     }
 
     public static List<Slot> getSlotByDocId(String docId){
-        return slotDoctorLink.get(DoctorRepository.findById(docId).getDepartmentId());
+        return slotDoctorLink.get(DoctorRepository.findById(docId).getDepartmentId()); //TODO -- potential crash
     }
 
     public boolean updateSlot(String doctorId){

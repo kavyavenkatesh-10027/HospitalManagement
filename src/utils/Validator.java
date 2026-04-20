@@ -4,10 +4,10 @@ import java.time.LocalDate;
 
 public class Validator {
     public static boolean emailValidator(String email){
-        return(email.contains("@") && email.contains(".") && email.indexOf("@")<email.lastIndexOf("."));
+        return(email.contains("@") && email.contains(".") && email.indexOf("@")<email.lastIndexOf("."));  //todo -- proper regex
     }
     public static boolean phnNoValidator(String mobile){
-        return (mobile.length()==10 && mobile.charAt(0)!='0' && mobile.matches(".*\\d{10}"));
+        return (mobile.length()==10 && mobile.charAt(0)!='0' && mobile.matches(".*\\d{10}")); //todo -- what if i give "efvesvjeknvjekjvnkejn565675458"
     }
     public static boolean passwordValidator(String pswd){
         boolean check=true;

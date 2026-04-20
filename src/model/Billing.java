@@ -12,7 +12,7 @@ public class Billing {
     private double consultationFee;
     private double medicineCost;
     private double admissionCost;
-    private float totalAmount;
+    private float totalAmount;  //todo -- datatype consistency?
     private String paymentStatus;
     private LocalDate billDate;
 
@@ -21,7 +21,7 @@ public class Billing {
                           LocalDate billDate, int patientId,
                           Integer consultId, Integer bedAssignmentId, double consultationFee, double medicineCost, double admissionCost) {
         this.billId = IdGenerator.generateBillId();
-        this.totalAmount = totalAmount;
+        this.totalAmount = totalAmount;  //todo -- should this be generated
         this.paymentStatus = paymentStatus;
         this.billDate = billDate;
         this.patientId = patientId;

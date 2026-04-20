@@ -16,7 +16,7 @@ public class Main {
         Main mainCaller = new Main();
 
         UserRepository.loadAllUsers();
-
+        //todo --- input validation?
         while (true) {
             System.out.println("\nChoose what you want to do");
             System.out.println("1.Login\n2.Sign Up\n3.Exit");
@@ -25,6 +25,7 @@ public class Main {
 
             switch (option) {
                 case "1":
+                    //todo -- only patient can login, signup?
                     User user = mainCaller.login();
                     if (user != null) {
                         currentUser = user;
@@ -65,7 +66,7 @@ public class Main {
                     System.out.println("Enter password:");
                     String pswd = scan.next();
 
-                    if (pswd.equals(user.getPassword())) {
+                    if (pswd.equals(user.getPassword())) { //todo -- comparing password security vulnerability
                         System.out.println("\nWelcome to Sugah Hospital!");
                         System.out.println("Your Health Is Our Top Priority\n");
                         return user;
@@ -148,6 +149,7 @@ public class Main {
         System.out.println("Enter your contact no:");
         String phnNo = scan.next();
 
+        //todo -- code duplication
         while (!Validator.phnNoValidator(phnNo)) {
             System.out.println("Enter a valid contact no:");
             phnNo = scan.next();
@@ -162,7 +164,8 @@ public class Main {
         }
 
         LocalDate dob = null;
-        while (!Validator.dobValidator(dob)) {
+        //TODO -- What happens if null is passed in this method.
+        while (!Validator.dobValidator(dob)) {  //todo -- naming convention and should we check not here.
             try {
                 System.out.println("Enter valid age:");
                 dob = LocalDate.parse(scan.next());
@@ -179,7 +182,9 @@ public class Main {
                         "5. B+\n6. B-\n7. AB+\n8. AB-"
         );
 
+
         while (true) {
+            //todo -- input validation not done
             int option = scan.nextInt();
 
             switch (option) {
@@ -226,7 +231,7 @@ public class Main {
                 father, mother, guardian, guardianNumber, false
         );
 
-        PatientRepository.addNewPatient((Patient) newPatient);
+        PatientRepository.addNewPatient((Patient) newPatient); //todo -- downcasting necessary
         UserRepository.addNewUser(newPatient);
 
         System.out.println("\nUser created successfully!");
@@ -236,7 +241,7 @@ public class Main {
     }
 
     public void routeUser(User user) {
-
+    //todo -- polymorphism ?
         switch (user.getRole()) {
 
             case PATIENT:

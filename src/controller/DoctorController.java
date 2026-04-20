@@ -39,8 +39,8 @@ public class DoctorController {
     }
 
     public void viewAppointments(User user) {
-        String departmentId = ((Doctor) user).getDoctorId();
-
+        String departmentId = ((Doctor) user).getDoctorId(); //todo -- dont downcast
+        //todo -- comparing doctor id and department id will never suceed.
         System.out.println("\nSelect Day:\n0-All\n1-MON\n2-TUE\n3-WED\n4-THU\n5-FRI\n6-SAT\n7-SUN");
 
         Scanner sc = new Scanner(System.in);
@@ -80,7 +80,7 @@ public class DoctorController {
         list.forEach(a -> {
             String patientName = PatientRepository
                     .findById(a.getPatientId())
-                    .getName();
+                    .getName(); //todo -- potential crash?
 
             System.out.println(
                     a.getAppointmentId() + " | " +
@@ -92,6 +92,7 @@ public class DoctorController {
     }
 
     private void consultPatient(User user) {
+        //todo -- doesnt check if the appointment belongs to the doctor
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Enter Appointment ID:");

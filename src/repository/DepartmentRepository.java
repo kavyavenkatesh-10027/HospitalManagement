@@ -21,7 +21,7 @@ public class DepartmentRepository {
         return allDepartments;
     }
 
-    public void addDepartment(String depName){
+    public void addDepartment(String depName){ //todo -- why everything is static other than this
         Department newDep = new Department(depName);
         allDepartments.add(newDep);
         System.out.println("New department "+newDep.getDepartmentName()+" ("+newDep.getDepId()+") has been created successfully");

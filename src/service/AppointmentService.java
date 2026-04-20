@@ -9,7 +9,7 @@ public class AppointmentService {
 
     public void execute(User user) {
         String patientId = ((Patient) user).getPatientID();
-
+        //todo -- what should service, controller do?
         int depNo = selectDepartment();
         String selectedDepartment = "dept-" + depNo;
 
@@ -32,6 +32,7 @@ public class AppointmentService {
                 depNo = Integer.parseInt(scan.next());
             } catch (Exception e) {
                 System.out.println("Invalid input");
+                //todo -- returns -1 as department
                 return -1;
             }
 

@@ -43,7 +43,7 @@ public class Doctor extends User{
         }
 
         public boolean isAvailable() {
-            return isAvailable;
+            return isAvailable;  //todo -- primitive or wrapper
         }
 }
 

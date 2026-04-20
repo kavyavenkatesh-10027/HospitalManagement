@@ -48,7 +48,7 @@ public class Slot {
             bookedCount++;
             return true;
         } else {
-            System.out.println("Slot is full");
+            System.out.println("Slot is full"); //todo -- should models print?
             return false;
         }
     }
@@ -82,5 +82,5 @@ public class Slot {
 
     public void setToken(int token) {
         this.token = token;
-    }
+    } //todo -- why settoken?
 }

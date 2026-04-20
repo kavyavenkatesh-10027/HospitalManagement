@@ -4,7 +4,7 @@ import utils.IdGenerator;
 
 import java.time.LocalDate;
 
-class Receptionist extends User {
+class Receptionist extends User { //TODO -- no access modifiers?
     private String receptionistId;
     private String shift;
 

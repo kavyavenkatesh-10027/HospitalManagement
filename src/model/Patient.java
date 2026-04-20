@@ -11,9 +11,10 @@ public class Patient extends User{
     private String motherName;
     private String guardianName;
     private String guardianNum;
-    private boolean isPastPatient;
+    private boolean isPastPatient; //todo -- is this the right way to check?
     private boolean isInPatient=false;
 
+    //todo -- why sending role and ignoring it?
     public Patient(String name, String gender, LocalDate dob, String phnNo, String emailId, String password, Role role, String bloodGroup, String fatherName, String motherName, String guardianName, String guardianNum, boolean isPastPatient){
         super(name, gender, dob, phnNo, emailId, password);
         this.patientID = IdGenerator.generatePatientId();

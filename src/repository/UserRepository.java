@@ -9,7 +9,7 @@ public class UserRepository {
     private static List<User> allUsers = new ArrayList<>();
     public static void loadAllUsers() {
 
-        allUsers.clear();
+        allUsers.clear(); //todo -- why clearing ?
 
         allUsers.addAll(PatientRepository.getAllPatients());
 
@@ -90,12 +90,12 @@ public class UserRepository {
     PatientRepository.addNewPatient((Patient) p1);
     PatientRepository.addNewPatient((Patient) p2);
     PatientRepository.addNewPatient((Patient) p3);
-    PatientRepository.addNewPatient((Patient) p4);
+    PatientRepository.addNewPatient((Patient) p4); //todo -- why downcasting
             }
 
 
     public static List<User> getAllUsers() {
-        return allUsers;
+        return allUsers; //todo -- returning this ?
     }
 
     public static void addNewUser(User newUser) {

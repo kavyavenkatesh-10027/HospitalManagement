@@ -65,7 +65,7 @@ public class PatientController {
     }
 
     private void viewAppointments(User user) {
-        String patientId = ((Patient) user).getPatientID();
+        String patientId = ((Patient) user).getPatientID(); //todo -- is downcasting safe?
 
         List<Appointment> appointments =
                 AppointmentRepository.findByPatientId(patientId);
@@ -131,9 +131,10 @@ public class PatientController {
         }
 
         newSlot.book(); // book new slot
+        //todo -- old slot is unbooked.
         existing.setAppointmentTiming(newSlot);
 
-        AppointmentRepository.update(existing);
+        AppointmentRepository.update(existing); //todo -- passing same reference, is equals(), hashcode() needed.
 
         System.out.println("Appointment updated successfully.");
     }
@@ -167,7 +168,7 @@ public class PatientController {
             return;
         }
 
-        AppointmentRepository.delete(appointmentId);
+        AppointmentRepository.delete(appointmentId); //todo -- should cancelappointment delete or cancel?
         existing.getAppointmentTiming().unbook();
     }
 }

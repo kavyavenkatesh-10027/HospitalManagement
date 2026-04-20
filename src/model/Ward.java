@@ -5,9 +5,9 @@ import java.util.List;
 public class Ward {
     private String wardId;
     private String wardName;
-    private String wardType;
-    private int totalBeds;
-    private int availableBeds;
+    private String wardType; //todo -- should ward type be string?
+    private int totalBeds; //todo -- why required ? can be derived from beds list size
+    private int availableBeds; //todo -- why required ?
     private List<Bed> beds;
 
     public Ward(String wardId, String wardName, String wardType, int totalBeds, int availableBeds, List<Bed> beds) {

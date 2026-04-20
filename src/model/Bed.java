@@ -2,13 +2,13 @@ package model;
 
 import utils.IdGenerator;
 public class Bed {
-    private int bedId;
-    private String bedNumber;
+    private final int bedId;
+    private final String bedNumber;  //todo -- why bedid and number?
     private String bedType;
     private boolean isOccupied;
 
     public Bed(int bedId, String bedNumber, String bedType, boolean isOccupied) {
-        this.bedId = bedId;
+        this.bedId = bedId; //todo -- why set bedid here?
         this.bedNumber = bedNumber;
         this.bedType = bedType;
         this.isOccupied = isOccupied;
@@ -43,6 +43,6 @@ public class Bed {
     }
 
     public void addBed(){
-
+    //todo -- should add bed be done in this model ?
     }
 }

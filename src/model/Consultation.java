@@ -5,7 +5,7 @@ import utils.IdGenerator;
 
 public class Consultation {
 
-    private String consultId;
+    private String consultId;  //todo - whose consultation and who consulted
     private int appointmentId;
     private String diagnosis;
     private String prescription;

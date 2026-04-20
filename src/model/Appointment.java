@@ -3,18 +3,18 @@ package model;
 import utils.IdGenerator;
 
 public class Appointment {
-    private String appointmentId;
+    private String appointmentId; //todo -- no doctor id?
     private String patientId;
     private String departmentId;
     private Slot appointmentTiming;
-    public enum STATUS {
+    public enum STATUS {  //todo -- why public?
         CONFIRMED,
         PENDING,
         CANCELLED,
         COMPLETED
     }
     private STATUS status;
-    private int token = 0;
+    private int token = 0; //todo -- why redundant initialization?
 
     public Appointment(Slot appointmentTiming, String patientId, String departmentId, STATUS status){
         this.appointmentId = IdGenerator.generateAppointmentId();
